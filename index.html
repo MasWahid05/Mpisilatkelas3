@@ -6,6 +6,7 @@
 <meta name="description" content="Bab Akhir · Bela Diri Pencak Silat. Kenali bela diri asli Indonesia ini, lalu pelajari gerak dasarnya: sikap siap, sikap hormat, sikap pasang, kuda-kuda, pukula">
 <style>:root{color-scheme:light}html,body{margin:0}body{font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bela Diri Pencak Silat · Kelas 3</title>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800;900&display=swap">
 <style>
 /* Tata letak: pita kepala (kanvas) -> tab bagian -> satu panel per bagian; kartu berbingkai tinta tebal ala kartun cel. Warna utama bisa diganti lewat DATA.tema */
@@ -162,6 +163,32 @@ select.pilih-blok{font:inherit;font-weight:800;border:3px solid var(--garis);bor
 .kecil{font-size:14px;color:var(--redup);font-weight:800}
 @media (max-width:720px){.kepala{grid-template-columns:1fr}.layar{width:100%}.sim,.arena{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Mode lanskap HP (2 Des 2026): miringkan layar supaya gambar & materi lebih besar ===== */
+#tblLanskap{display:none}
+.lanskap-pil{display:none}
+@media (pointer:coarse){#tblLanskap{display:inline-flex}}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:600px){
+  .lanskap-pil{display:flex;position:fixed;right:12px;bottom:14px;z-index:60;align-items:center;gap:8px;border:4px solid var(--garis);border-radius:999px;background:var(--kuning);color:#2B1A3F;font:inherit;font-weight:900;font-size:15px;padding:10px 16px;box-shadow:4px 5px 0 var(--garis);cursor:pointer}
+  .lanskap-pil[hidden]{display:none}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .kepala{padding-block:8px 4px;grid-template-columns:1fr;gap:6px}
+  .kepala .layar,.kepala #ringkas,.kepala .guru,.kepala .sekolah{display:none}
+  .kepala h1{font-size:30px;text-shadow:0 3px 0 var(--tinta)}
+  .kepala>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .alat-layar{margin:0}
+  #tblPid{display:none}
+  .tab{position:sticky;top:0;z-index:30;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:4px 0 10px;padding:6px 2px;background:var(--langit);scrollbar-width:none}
+  .tab::-webkit-scrollbar{display:none}
+  .tab a{flex:none;padding:4px 10px 4px 4px;font-size:14px;border-width:3px;box-shadow:2px 3px 0 var(--garis)}
+  .tab a b{width:26px;height:26px;font-size:15px}
+  .gbr-bingkai{width:fit-content;max-width:100%;margin:0 auto}
+  .gbr-bingkai img{width:auto;max-width:100%;max-height:calc(100vh - 64px)}
+  .gerak-isi{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .gerak-kanvas canvas{width:min(100%,calc((100vh - 110px) * 640 / 440))}
+  .layar-video{width:min(100%,calc((100vh - 64px) * 16 / 9));margin:0 auto}
+}
 </style>
 <style>
 /* tambahan mesin templat */
@@ -308,12 +335,13 @@ html.pid .intinya{font-size:21px}html.pid .gbr-titik span{width:44px;height:44px
       <h1 id="judul"></h1>
       <p id="ringkas"></p>
       <div class="guru" id="guru" hidden><span id="labelGuru">Guru Pengampu</span><b id="namaGuru" style="font-weight:900"></b></div>
-      <div class="alat-layar"><button class="tombol dua kecilT" id="tblPid" type="button" aria-pressed="false" title="Perbesar semua untuk Papan Interaktif Digital atau TV besar">Mode PID / TV</button><button class="tombol dua kecilT" id="tblPenuh" type="button">Layar penuh</button></div>
+      <div class="alat-layar"><button class="tombol dua kecilT" id="tblPid" type="button" aria-pressed="false" title="Perbesar semua untuk Papan Interaktif Digital atau TV besar">Mode PID / TV</button><button class="tombol dua kecilT" id="tblPenuh" type="button">Layar penuh</button><button class="tombol dua kecilT" id="tblLanskap" type="button" title="Miringkan layar HP supaya gambar lebih besar">Mode lanskap</button></div>
     </div>
     <canvas class="layar" id="layarKepala" width="600" height="300" aria-hidden="true"></canvas>
   </header>
 
   <nav class="tab" id="tab" aria-label="Bagian"></nav>
+  <button class="lanskap-pil" id="pilLanskap" type="button" aria-label="Miringkan layar ke mode lanskap">&#8635; Miringkan layar</button>
 
   <section id="v-tujuan" class="kartu" hidden>
     <span class="pita" id="pitaTujuan">Tujuan Pembelajaran</span>
@@ -627,6 +655,26 @@ function setPid(on,simpanPilihan){document.documentElement.classList.toggle('pid
 $('#tblPid').onclick=()=>setPid(!document.documentElement.classList.contains('pid'),true);
 $('#tblPenuh').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
 document.addEventListener('fullscreenchange',()=>{$('#tblPenuh').textContent=document.fullscreenElement?'Keluar layar penuh':'Layar penuh';});
+/* Mode lanskap HP: layar penuh + kunci posisi miring (Android). iPhone tidak mengizinkan kunci, jadi diberi petunjuk. */
+(function(){
+  const lanskap=()=>matchMedia('(orientation:landscape)').matches;
+  const tbl=$('#tblLanskap'),pil=$('#pilLanskap');
+  function perbarui(){if(tbl)tbl.textContent=(lanskap()&&document.fullscreenElement)?'Kembali tegak':'Mode lanskap';}
+  async function keLanskap(){
+    try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(e){}
+    try{await screen.orientation.lock('landscape');}catch(e){if(!lanskap())toast('Miringkan HP-mu ke samping supaya gambar lebih besar.');}
+    perbarui();
+  }
+  async function keTegak(){
+    try{screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}
+    try{if(document.fullscreenElement)await document.exitFullscreen();}catch(e){}
+    perbarui();
+  }
+  if(tbl)tbl.onclick=()=>{(lanskap()&&document.fullscreenElement)?keTegak():keLanskap();};
+  if(pil){pil.onclick=keLanskap;try{if(sessionStorage.getItem('pilLanskapTutup'))pil.hidden=true;}catch(e){}}
+  matchMedia('(orientation:landscape)').addEventListener&&matchMedia('(orientation:landscape)').addEventListener('change',()=>{perbarui();if(lanskap()&&pil){pil.hidden=true;try{sessionStorage.setItem('pilLanskapTutup','1');}catch(e){}}});
+  document.addEventListener('fullscreenchange',perbarui);
+})();
 const JENIS_KEPALA=D.kepala||'ekg';if(JENIS_KEPALA==='tidak')$('#layarKepala').hidden=true;
 
 /* ---------- navigasi tab (hash) ---------- */
