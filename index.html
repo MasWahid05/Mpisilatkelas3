@@ -6,7 +6,6 @@
 <meta name="description" content="Bab Akhir · Bela Diri Pencak Silat. Kenali bela diri asli Indonesia ini, lalu pelajari gerak dasarnya: sikap siap, sikap hormat, sikap pasang, kuda-kuda, pukula">
 <style>:root{color-scheme:light}html,body{margin:0}body{font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bela Diri Pencak Silat · Kelas 3</title>
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800;900&display=swap">
 <style>
 /* Tata letak: pita kepala (kanvas) -> tab bagian -> satu panel per bagian; kartu berbingkai tinta tebal ala kartun cel. Warna utama bisa diganti lewat DATA.tema */
@@ -51,7 +50,7 @@ button{font:inherit;cursor:pointer}
 .mat p{margin:6px 0;max-width:65ch}
 .rantai{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
 .rantai div{background:var(--lembut);border:3px solid var(--garis);border-radius:14px;padding:10px 12px;font-weight:800}
-.rantai div b{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--tosca)}
+.rantai div>b:first-child{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--tosca)}
 .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
 .sim canvas{width:100%;aspect-ratio:3/2;border:5px solid var(--garis);border-radius:18px;background:#22183A}
 .pilih{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -324,6 +323,45 @@ html.pid .intinya{font-size:21px}html.pid .gbr-titik span{width:44px;height:44px
 @media (prefers-reduced-motion:reduce){.gbr-titik span,.rm-bintang{animation:none}}
 
 .kartu a:not(.tombol),.mat a:not(.tombol){color:var(--tosca);font-weight:900;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* ===== Belajar 3D potret & tampilan HP seperti aplikasi (25 Des 2026) ===== */
+.b3{padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,min(46vw,68vh)) minmax(0,1fr)}
+.b3-panggung{position:relative;overflow:hidden;background:#8fd3ff;height:min(78vh,860px);min-height:440px}
+.b3-panggung canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;border:0;border-radius:0;box-shadow:none;background:none}
+.b3-panggung::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(255,240,200,.1) 0,transparent 45%,rgba(10,20,50,.34) 118%)}
+.b3-bab{position:absolute;inset:0 0 auto;display:flex;gap:6px;padding:2px 12px;z-index:3}.b3-bab button{flex:1;min-width:0;height:44px;border:0;background:none;padding:0}
+.b3-bab i{display:block;height:9px;border-radius:9px;background:rgba(255,255,255,.6);overflow:hidden;box-shadow:0 1px 3px rgba(0,30,70,.4)}.b3-bab i b{display:block;height:100%;width:0;background:var(--koral);transition:width .3s}
+.b3-alat{position:absolute;right:10px;bottom:12px;display:flex;gap:8px;z-index:3}.b3-alat button{min-height:44px;border:0;border-radius:22px;padding:0 16px;background:rgba(23,35,58,.84);color:#fff;font-weight:900;font-size:15px}.b3-alat button[aria-pressed=true]{background:#ffcb2e;color:#17233a}
+.b3-tunjuk{position:absolute;inset:0;z-index:2;pointer-events:none}.b3-tunjuk svg{position:absolute;inset:0;width:100%;height:100%}.b3-tunjuk span{position:absolute;background:#fff;color:#17233a;font-weight:900;font-size:18px;line-height:1.15;padding:8px 14px;border-radius:14px;box-shadow:0 4px 0 rgba(16,48,92,.35);max-width:80%}
+.b3-pesan{position:absolute;left:10px;right:10px;top:44px;text-align:center;z-index:3;pointer-events:none;color:#fff;font-family:var(--display);font-size:clamp(34px,9vw,60px);line-height:1;-webkit-text-stroke:6px #17233a;paint-order:stroke fill}
+.b3-panel{padding:22px clamp(18px,3vw,44px);display:grid;gap:14px;align-content:center;min-width:0}.b3-panel p{margin:0;max-width:52ch}
+.b3-panel h3{font-size:clamp(28px,3.4vw,46px);color:var(--koral);line-height:1.08}.b3-isi{font-size:clamp(18px,1.9vw,25px);font-weight:800;min-height:3em}
+.b3-tbl{display:flex;gap:10px}.b3-tbl .tombol{min-height:52px;font-size:20px;padding:8px 16px}.b3-tbl .maju{flex:1}
+.b3-opsi{display:grid;gap:8px}.b3-opsi button{min-height:52px;text-align:left;border:3px solid var(--garis);border-radius:14px;background:var(--kertas);color:var(--teks);padding:8px 14px;font-weight:900;font-size:17px}.b3-opsi .benar{background:#C8F5E5;color:#14382D}.b3-opsi .salah{background:#FFD3D9;color:#4A1420}
+.b3-baca{font-size:26px;color:var(--teks);margin:6px 0 -6px}
+.g3{margin:12px 0 0;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:14px;align-items:center}.g3 img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid var(--garis);border-radius:16px;display:block}.g3 .tombol{justify-self:start}
+.rm-gambar img{max-height:62vh;width:auto;max-width:100%;margin:0 auto}
+.gerak-kanvas .b3-panggung{height:min(64vh,620px);border:5px solid var(--garis);border-radius:20px;box-shadow:6px 8px 0 var(--garis)}
+.gerak-kanvas.tiga #kanvasGerak,.gerak-kanvas.tiga .saklar{display:none}
+.tab a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.lanskap-pil,#tblLanskap{display:none!important}
+@media (max-width:760px) and (orientation:portrait){
+ body{padding-left:12px;padding-right:12px;padding-bottom:88px;font-size:16px}
+ .kepala{padding-block:10px 8px;gap:0;grid-template-columns:1fr}.kepala .layar,.alat-layar,.guru{display:none!important}.kepala h1{font-size:27px;-webkit-text-stroke:0;text-shadow:none;line-height:1.05}.kepala #ringkas{display:none}.sekolah{font-size:12px;letter-spacing:.02em;text-transform:none}
+ body[data-v=tujuan] .kepala #ringkas{display:block;margin-top:6px}
+ .tab{position:fixed;left:0;right:0;bottom:0;z-index:70;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;gap:4px;overflow-x:auto;background:var(--kertas);border-top:3px solid var(--garis);scrollbar-width:none;scroll-snap-type:x proximity}.tab::-webkit-scrollbar{display:none}
+ .tab a,.tab a:hover,.tab a[aria-current=page]{flex:1 0 74px;flex-direction:column;gap:1px;padding:5px 4px;border:0;box-shadow:none;background:none;font-size:12px;line-height:1.1;text-align:center;border-radius:14px;transform:none;scroll-snap-align:center;min-height:54px;justify-content:center}
+ .tab a b{background:none;color:inherit;width:28px;height:26px;border-radius:0}.tab a[aria-current=page]{background:var(--kuning);color:#2B1A3F}.tab a[data-ke=materi]{order:-3}.tab a[data-ke=rumah]{order:-2}.tab a[data-ke=kuis]{order:-1}
+ .kartu{border-width:3px;border-radius:20px;padding:16px;box-shadow:3px 4px 0 var(--garis)}.mat h3{font-size:24px}
+ .b3{padding:0;margin:0 -12px;border-width:0;border-radius:0;box-shadow:none;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(210px,1fr) auto;height:calc(100vh - var(--h3,142px));height:calc(100dvh - var(--h3,142px));min-height:430px}
+ .b3-panggung{height:auto;min-height:0}.b3-panel{padding:12px 16px 14px;gap:9px;border-radius:20px 20px 0 0;margin-top:-16px;background:var(--kertas);position:relative;z-index:4;align-content:start}.b3-alat{bottom:26px}
+ .b3-panel h3{font-size:25px}.b3-isi{font-size:17px;line-height:1.4;min-height:2.8em}.b3-tbl .tombol{font-size:17px;padding:6px 13px}.b3-opsi button{min-height:46px;font-size:16px}
+ .g3{grid-template-columns:1fr}.gerak-kanvas .b3-panggung{height:52vh;border-width:3px;box-shadow:none}.gerak-pilih{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;margin-inline:-4px}.gerak-pilih button{flex:none}
+ .toast{bottom:92px}.pita{font-size:19px}
+ .rantai{grid-template-columns:minmax(0,1fr)}.rantai div{overflow-wrap:anywhere}
+}
+@media (min-width:761px){body[data-v=materi] .kepala #ringkas,body[data-v=materi] .kepala .guru,body[data-v=materi] .kepala .layar{display:none}body[data-v=materi] .kepala{padding-block:14px 8px}body[data-v=materi] .kepala h1{font-size:40px}body[data-v=materi] .tab{margin-bottom:14px;gap:8px}body[data-v=materi] .tab a{padding:4px 12px 4px 5px;font-size:15px}body[data-v=materi] .tab a b{width:30px;height:30px}}
+@media (orientation:landscape) and (max-height:520px){.b3-panggung{height:calc(100vh - 20px);min-height:0}.b3{grid-template-columns:minmax(0,46vw) minmax(0,1fr)}.b3-panel{gap:8px;padding:10px 16px}.b3-panel h3{font-size:24px}.b3-isi{font-size:16px;min-height:0}.g3 img{max-height:60vh}}
 </style>
 
 </head>
@@ -600,6 +638,8 @@ window.DATA = {
 D.istilah=[["SILAT","Bela diri asli Indonesia"],["HORMAT","Salam sebelum dan sesudah latihan"],["SIAP","Berdiri tegak"],["PASANG","Kuda-kuda dan tangan siaga"],["KUDAKUDA","Dasar tumpuan kaki"],["PUKULAN","Serangan tangan mengepal"],["TENDANGAN","Serangan dengan kaki"],["TANGKISAN","Menahan serangan"],["KEPALAN","Tangan menggenggam rapat"],["SPORTIF","Jujur dan menghormati teman"]];
 })(window.DATA);
 
+window.ADEGAN3D={"v":"b2b4ca9a","materi":[[{"g":"hormat"},{"g":"pasang","k":"wahid"},{"g":"tangkisatas","l":"pukul"},{"g":"jabat","l":"jabat","d":"arena"}],[{"g":"siap","k":"sari"},{"g":"hormat","k":"sari"},{"g":"pasang","k":"sari"},{"g":"pasang","w":"peluit","k":"sari"}],[{"g":"kuda"},{"g":"kudabelakang"},{"g":"kudatengah"},{"g":"kuda","f":"lutut"}],[{"g":"pukul","k":"sari"},{"g":"pukul","f":"tangan","lambat":1,"k":"sari"},{"g":"tendangdepan","k":"sari"},{"g":"tendangdepan","lambat":1,"k":"sari"}],[{"g":"tangkisatas","l":"pukul"},{"g":"tangkisbawah","l":"tendangdepan"},{"g":"tangkisdalam","l":"pukul"},{"g":"tangkisluar","l":"pukul"}],[{"g":"lutut","m":1,"d":"arena","k":"sari"},{"g":"pasang","l":"pasang"},{"g":"pukul","k":"sari"},{"g":"hormat","l":"hormat"}]],"papan":{},"gerakan":[{"g":"lutut","d":"lapangan"},{"g":"hormat"},{"g":"kuda"},{"g":"pukul"},{"g":"tendangdepan"},{"g":"tangkisatas"},{"g":"peregpaha","d":"lapangan"}]};
+["gambar3d/0.jpg","gambar3d/1.jpg","gambar3d/2.jpg","gambar3d/3.jpg","gambar3d/4.jpg","gambar3d/5.jpg"].forEach((f,i)=>{if(f)DATA.materi[i].foto=f;});
 </script>
 <script src="video.js"></script>
 <script>
@@ -682,11 +722,14 @@ const URUT=['tujuan','video','materi','gerakan','aksi-kelas','main','rumah','kui
 const TAB=Object.assign({tujuan:'Tujuan',video:'Video',materi:'Materi',gerakan:'Gerakan','aksi-kelas':'Aksi Kelas',main:'Permainan',rumah:'Main di Rumah',kuis:'Kuis',refleksi:'Refleksi',lacak:(D.lacak&&D.lacak.tab)||'Lacak Bug'},D.tab||{});
 const ADA={tujuan:ada(D.tujuan),video:D.video!==false,materi:ada(D.materi),gerakan:ada(D.gerakan),'aksi-kelas':ada(D.aksiKelas),main:ada(D.permainan),rumah:D.rumah!==false&&GAME_RUMAH().length>0,refleksi:D.refleksi!==false||ada(D.ceklis),kuis:ada(D.kuis),lacak:!!(D.lacak&&ada(D.lacak.kartu))};
 const VIEW=URUT.filter(v=>ADA[v]);
-$('#tab').innerHTML=VIEW.map((v,i)=>`<a href="#${v}" data-ke="${v}"><b>${i+1}</b>${esc(TAB[v])}</a>`).join('');
-function tampil(){let h=location.hash.slice(1);if(h==='lacak-bug')h='lacak';const v=VIEW.includes(h)?h:VIEW[0];
+const IKON_TAB={tujuan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',materi:'<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2v14"/>',gerakan:'<circle cx="14" cy="4.500" r="2"/><path d="M6 10l5-2 3 4 4 1M11 8l-1 6 4 3v5M10 14l-4 5"/>','aksi-kelas':'<path d="M4 10v4h4l8 5V5L8 10z"/><path d="M19 9a4 4 0 0 1 0 6"/>',main:'<path d="M4 4h7v7H4zM13 13h7v7h-7zM13 7.500h7M16.500 4v7M4 17h7"/>',rumah:'<path d="M7 8h10a5 5 0 0 1 4.600 7c-1 3-4 3-5.600 0H8c-1.600 3-4.600 3-5.600 0A5 5 0 0 1 7 8M8 10.500v3M6.500 12h3M16 11.500h.01"/>',kuis:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.600 2.600 0 1 1 3.600 2.400c-.8.400-1.100 1-1.100 2M12 17h.01"/>',lacak:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>',refleksi:'<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>'};
+if(!(D.tab&&D.tab.materi)&&window.ADEGAN3D)TAB.materi='Belajar';
+$('#tab').innerHTML=VIEW.map((v,i)=>`<a href="#${v}" data-ke="${v}"><b><svg viewBox="0 0 24 24" aria-hidden="true">${IKON_TAB[v]||''}</svg></b>${esc(TAB[v])}</a>`).join('');
+function tampil(){let h=location.hash.slice(1);if(h==='lacak-bug')h='lacak';const v=VIEW.includes(h)?h:(window.ADEGAN3D&&VIEW.includes('materi')&&!document.documentElement.classList.contains('pid')?'materi':VIEW[0]);document.body.dataset.v=v;
   URUT.forEach(n=>{$('#v-'+n).hidden=n!==v;});
   document.querySelectorAll('.tab a').forEach(a=>a.setAttribute('aria-current',a.dataset.ke===v?'page':'false'));}
-addEventListener('hashchange',tampil);tampil();
+addEventListener('hashchange',()=>{tampil();if(window.PG3)PG3.pindah();if(innerWidth<760)scrollTo(0,0);});tampil();
+const BISA3D=(()=>{if(!window.ADEGAN3D||!ada(ADEGAN3D.materi))return false;try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false}})();
 
 /* ---------- TUJUAN + LKPD ---------- */
 if(D.judulTujuan)$('#pitaTujuan').textContent=D.judulTujuan;
@@ -722,9 +765,10 @@ let GIAT=GIAT_BAWAAN,NADI=null;
     h+=`<div class="sim"><div>${m.isi||''}<div class="hitung"><label for="h15" class="catat">${esc(NADI.label||'Hitunganku (15 detik)')}</label><input id="h15" type="number" min="0" max="${NADI.maks||60}" value="20" inputmode="numeric"> × ${NADI.kali||4} = <span class="hasil" id="hasilNadi">0</span></div><p class="catat">${NADI.ket||''}</p></div>
     <div><canvas id="simJantung" width="600" height="400" aria-label="Jantung berdenyut sesuai kegiatan yang dipilih"></canvas><div class="pilih" id="pilihGiat" role="group" aria-label="Pilih kegiatan">${GIAT.map((g,j)=>`<button type="button" data-g="${j}" aria-pressed="${j===0}">${esc(g.n)}</button>`).join('')}</div><div class="bicara" id="ujiBicara">${esc(GIAT[0].uji||'')}</div></div></div>`;}
   else h+=m.isi||'';
-  if(ada(m.rantai))h+=`<div class="rantai">${m.rantai.map(r=>`<div><b>${esc(r[0])}</b>${esc(r[1]||'')}</div>`).join('')}</div>`;
+  if(ada(m.rantai))h+=`<div class="rantai">${m.rantai.map(r=>`<div><b>${esc(r[0])}</b>${esc(r[1]||'').replace(/&lt;(\/?)b&gt;/g,'<$1b>')}</div>`).join('')}</div>`;
   if(m.kode)h+=`<div class="kode" role="region" tabindex="0" aria-label="${esc(m.kodeLabel||'Contoh')}">${kodeHtml(m.kode)}</div>`;
-  if(m.gambar)h+=`<figure class="gbr-i" data-m="${i}"><div class="gbr-bingkai"><img src="${esc(m.gambar)}" alt="${esc(m.gambarAlt||m.judul||'')}" decoding="async">${(m.titik||[]).map((t,j)=>`<button type="button" class="gbr-titik" data-j="${j}" style="left:${+t.x}%;top:${+t.y}%" aria-label="Titik ${j+1}: ${esc(t.t)}"><span>${j+1}</span></button>`).join('')}</div>
+  if(BISA3D&&ADEGAN3D.materi[i])h+=`<div class="g3">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(m.gambarAlt||m.judul||'')}" loading="lazy">`:''}<button type="button" class="tombol dua g3-lihat" data-b="${i}">Lihat animasinya</button></div>`;
+  else if(m.gambar)h+=`<figure class="gbr-i" data-m="${i}"><div class="gbr-bingkai"><img src="${esc(m.gambar)}" alt="${esc(m.gambarAlt||m.judul||'')}" decoding="async">${(m.titik||[]).map((t,j)=>`<button type="button" class="gbr-titik" data-j="${j}" style="left:${+t.x}%;top:${+t.y}%" aria-label="Titik ${j+1}: ${esc(t.t)}"><span>${j+1}</span></button>`).join('')}</div>
     <figcaption>${ada(m.titik)?`<b>👆 Gambar interaktif:</b> ketuk titik bernomor untuk penjelasan.`:''} <button type="button" class="tombol dua kecilT gbr-besar">🔍 Perbesar</button></figcaption><div class="gbr-ket" aria-live="polite" hidden></div></figure>`;
   if(m.setelah)h+=m.setelah;
   if(m.cek&&ada(m.cek.o))h+=`<div class="cek-paham" data-m="${i}"><b>🤔 Cek pahammu</b><p>${esc(m.cek.q)}</p><div class="cek-opsi">${acak(m.cek.o.map((_,j)=>j)).map(j=>`<button type="button" class="tombol dua kecilT" data-j="${j}">${esc(m.cek.o[j])}</button>`).join('')}</div><div class="cek-umpan" aria-live="polite"></div></div>`;
@@ -761,6 +805,38 @@ function bukaLayarGambar(m){const o=document.createElement('div');o.className='l
   const tutup=()=>{o.remove();removeEventListener('keydown',esc1);};const esc1=e=>{if(e.key==='Escape')tutup();};addEventListener('keydown',esc1);
   o.querySelector('.lg-tutup').onclick=tutup;o.addEventListener('click',e=>{if(e.target===o)tutup();});o.querySelector('.lg-tutup').focus();}
 const MAT_TITIK=(D.materi||[]).filter(m=>m.gambar&&ada(m.titik)).length,MAT_CEK=(D.materi||[]).filter(m=>m.cek&&ada(m.cek.o)).length;
+
+
+/* ---------- BELAJAR 3D: panggung potret untuk tab Materi & Gerakan (mesin: panggung3d.js, adegan: ADEGAN3D dari adegan3d.mjs) ---------- */
+if(BISA3D){const M=D.materi,AD=ADEGAN3D.materi,urut=M.map((m,i)=>i).filter(i=>AD[i]&&AD[i].length);let bb=0,lk=0,P=null,siap=false;
+ const w=document.createElement('div');w.className='kartu b3';w.id='b3';
+ w.innerHTML=`<div class="b3-panggung" id="b3Panggung"><canvas id="b3Kanvas" role="img" aria-label="Animasi gerak"></canvas><div class="b3-tunjuk" id="b3Tunjuk" hidden><svg aria-hidden="true"><line stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle fill="none" stroke="#ffcb2e" stroke-width="6"/></svg><span></span></div><div class="b3-pesan" id="b3Pesan" aria-live="polite"></div><div class="b3-bab" id="b3Bab">${urut.map((i,k)=>`<button type="button" data-k="${k}" aria-label="Bagian ${k+1}: ${esc(M[i].judul)}"><i><b></b></i></button>`).join('')}</div><div class="b3-alat"><button type="button" id="b3Lambat" aria-pressed="false">Lambat</button><button type="button" id="b3Jeda" aria-pressed="false">Jeda</button></div></div><div class="b3-panel" id="b3Panel"></div>`;
+ $('#v-materi').prepend(w);const jd=document.createElement('h2');jd.className='b3-baca';jd.textContent='Baca materi lengkap';w.after(jd);
+ const pg=$('#b3Panggung'),pn=$('#b3Panel'),pesan=(t='')=>{$('#b3Pesan').textContent=t;},atur=o=>{if(P)P.atur(o);};
+ const adegan=(i,j)=>{const a=Object.assign({},AD[i][j]),t=(M[i].titik||[])[j]||{};a.t=t.t;if(a.P)a.p={s:ADEGAN3D.papan&&ADEGAN3D.papan[i]||M[i].gambar,x:t.x,y:t.y};if(a.kunci!==undefined||a.lambat)a.lambat=1;return a;};
+ const setL=v=>{if(P)P.st.lambat=v?1:0;$('#b3Lambat').setAttribute('aria-pressed',!!v);},setJ=v=>{if(P)P.st.jeda=v;$('#b3Jeda').setAttribute('aria-pressed',!!v);$('#b3Jeda').textContent=v?'Putar':'Jeda';};
+ $('#b3Lambat').onclick=()=>setL($('#b3Lambat').getAttribute('aria-pressed')!=='true');$('#b3Jeda').onclick=()=>setJ($('#b3Jeda').getAttribute('aria-pressed')!=='true');
+ let suaraNyala=false;const baca=t=>{if(!suaraNyala||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.95;speechSynthesis.speak(u);}catch(e){}};
+ function maju(){const i=urut[bb],n=AD[i].length+(M[i].cek&&ada(M[i].cek.o)?1:0);if(++lk>=n){const L=ambil('titik',{});L[i]=1;simpan('titik',L);if(Object.keys(L).length>=Math.min(3,urut.length))beriLencana('titik');lk=0;bb++;}if(bb>=urut.length){bb=0;location.hash=VIEW.includes('rumah')?'rumah':VIEW.includes('kuis')?'kuis':'materi';}langkah(1);}
+ function mundur(){if(--lk<0){bb=Math.max(0,bb-1);lk=AD[urut[bb]].length-1;}langkah(1);}
+ function langkah(b){const i=urut[bb],m=M[i],t=(m.titik||[])[lk],n=AD[i].length+(m.cek&&ada(m.cek.o)?1:0),akhir=bb===urut.length-1&&lk===n-1;pesan();
+  document.querySelectorAll('#b3Bab b').forEach((x,k)=>x.style.width=k<bb?'100%':k>bb?'0':((lk+1)/n*100)+'%');
+  const tbl=`<div class="b3-tbl"><button type="button" class="tombol dua" id="b3Mundur" ${bb+lk?'':'disabled'}>Kembali</button>${t?`<button type="button" class="tombol dua" id="b3Dengar" aria-pressed="${suaraNyala}">Dengar</button>`:''}<button type="button" class="tombol maju" id="b3Maju">${akhir?'Selesai':'Lanjut'}</button></div>`,kc=`<p class="kecil">Bagian ${bb+1} dari ${urut.length}: ${esc(m.judul)}</p>`;
+  if(t){const a=adegan(i,lk);atur(a);setL(a.lambat);const isi=t.ket||m.intinya||'';pn.innerHTML=`${kc}<h3>${esc(t.t)}</h3><p class="b3-isi">${esc(isi)}</p>${tbl}`;const tk=t.t+'. '+isi;$('#b3Dengar').onclick=()=>{suaraNyala=!suaraNyala;$('#b3Dengar').setAttribute('aria-pressed',suaraNyala);if(suaraNyala)baca(tk);else try{speechSynthesis.cancel();}catch(e){}};if(b)baca(tk);}
+  else{atur({g:'berdiri',d:'lapangan',k:bb%2?'sari':'bima'});setL(0);pn.innerHTML=`${kc}<h3 style="font-size:clamp(20px,2.4vw,32px)">${esc(m.cek.q)}</h3><div class="b3-opsi">${acak(m.cek.o.map((_,j)=>j)).map(j=>`<button type="button" data-j="${j}">${esc(m.cek.o[j])}</button>`).join('')}</div><p class="kecil" id="b3Umpan" aria-live="polite"></p>${tbl}`;
+   pn.querySelectorAll('.b3-opsi button').forEach(x=>x.onclick=()=>{const ok=+x.dataset.j===m.cek.b;pn.querySelectorAll('.b3-opsi button').forEach(y=>{y.disabled=true;if(+y.dataset.j===m.cek.b)y.classList.add('benar');else if(y===x)y.classList.add('salah');});pesan(ok?'Benar!':'Hampir!');atur({g:ok?'sorak':'sedih',d:'lapangan',m:ok?1:0,k:bb%2?'sari':'bima'});$('#b3Umpan').textContent=m.cek.e||'';try{bunyi(ok?880:300,.15);}catch(e){}if(ok){const L=ambil('cek',{});L[i]=1;simpan('cek',L);if(Object.keys(L).length>=Math.min(3,MAT_CEK))beriLencana('cek');}});}
+  $('#b3Maju').onclick=maju;$('#b3Mundur').onclick=mundur;}
+ $('#b3Bab').onclick=e=>{const x=e.target.closest('button');if(x){bb=+x.dataset.k;lk=0;langkah(1);}};
+ document.querySelectorAll('.g3-lihat').forEach(x=>x.onclick=()=>{bb=Math.max(0,urut.indexOf(+x.dataset.b));lk=0;langkah();w.scrollIntoView({behavior:'smooth',block:'start'});});
+ /* satu panggung dipakai bergantian oleh tab Belajar dan Gerakan */
+ const gk=document.querySelector('.gerak-kanvas');let diGerak=false;
+ function aturGerak(){const o=(ADEGAN3D.gerakan||[])[gIdx];if(!o)return;atur(Object.assign({k:gIdx%2?'sari':'bima'},o));}
+ window.PG3={pindah(){const g=document.body.dataset.v==='gerakan'&&ada(ADEGAN3D.gerakan);if(g===diGerak)return;diGerak=g;if(g){gk.classList.add('tiga');gk.prepend(pg);$('#b3Bab').hidden=true;pg.querySelector('.b3-alat').hidden=true;pesan();aturGerak();}else{w.prepend(pg);$('#b3Bab').hidden=false;pg.querySelector('.b3-alat').hidden=false;langkah();}if(P)P.st.W=0;},gerak(){if(diGerak)aturGerak();},langkah,ke(a,b){bb=a;lk=b;langkah();},get P(){return P;},urut,AD};
+ const tinggi=()=>w.style.setProperty('--h3',(document.querySelector('.kepala').offsetHeight+document.querySelector('.tab').offsetHeight+6)+'px');tinggi();addEventListener('resize',tinggi);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tinggi);
+ langkah();
+ const mulai=()=>{try{P=Panggung3D({kanvas:$('#b3Kanvas'),wadah:()=>pg,tunjuk:$('#b3Tunjuk')});const jd=P.st.jeda;siap=true;if(diGerak)aturGerak();else langkah();P.lompatKe();if(jd)setJ(true);P.tiap=()=>{if(diGerak){P.st.jeda=!gJalan;P.st.lambat=gKec<1?1:0;}};P.mulai();}catch(e){console.warn('3D: '+e.message);pesan('');}};
+ const muat=(u,f)=>{const x=document.createElement('script');x.src=u;x.onload=f;x.onerror=()=>pesan('Animasi butuh internet');document.head.append(x);};
+ setTimeout(()=>{PG3.pindah();if(window.Panggung3D&&window.THREE)mulai();else muat('three.min.js',()=>muat('panggung3d.js?v='+(ADEGAN3D.v||1),mulai));},0);}
 
 /* ---------- GERAKAN: tokoh dari pose kunci (sendi 2D) ---------- */
 const GK=$('#kanvasGerak').getContext('2d');
@@ -848,7 +924,7 @@ const GERAK=(D.gerakan||[]).map(gerakDari);
 let gIdx=Math.min(D.gerakanAwal||0,Math.max(0,GERAK.length-1)),gKec=1,gT=0,gJalan=true,gLalu=performance.now();
 if(D.judulGerak)$('#pitaGerak').textContent=D.judulGerak;if(D.ketGerak)$('#ketGerak').innerHTML=D.ketGerak;
 GERAK.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.dataset.g=i;b.innerHTML=`${g.kat?`<i style="background:${g.w};color:${teksDi(g.w)}">${esc(g.kat)}</i>`:''}${esc(g.n)}`;b.onclick=()=>pilihGerak(i);$('#gerakPilih').appendChild(b);});
-function pilihGerak(i){gIdx=i;gT=0;const g=GERAK[i];if(!g)return;{const v=ambil('gerak-lihat',{});v[i]=1;simpan('gerak-lihat',v);if(Object.keys(v).length>=Math.min(3,GERAK.length))beriLencana('gerak');}document.querySelectorAll('#gerakPilih button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===i?'true':'false'));
+function pilihGerak(i){gIdx=i;gT=0;const g=GERAK[i];if(!g)return;if(window.PG3)PG3.gerak();{const v=ambil('gerak-lihat',{});v[i]=1;simpan('gerak-lihat',v);if(Object.keys(v).length>=Math.min(3,GERAK.length))beriLencana('gerak');}document.querySelectorAll('#gerakPilih button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===i?'true':'false'));
   const kotak=[['Lebih mudah',g.mudah,'var(--tosca)'],['Lebih menantang',g.sulit,'var(--biru)'],['Hindari',g.hindari,'var(--koral)']].filter(x=>x[1]);
   $('#gerakInfo').innerHTML=`${g.kat?`<span class="chip" style="background:${g.w};color:${teksDi(g.w)}">${esc(g.kat)}</span>`:''}<h3>${esc(g.n)}</h3><ol>${(g.poin||[]).map(p=>`<li>${p}</li>`).join('')}</ol>
    ${kotak.length?`<div class="kotak3">${kotak.map(([j,t,w])=>`<div><b style="color:${w}">${j}</b>${t}</div>`).join('')}</div>`:''}
@@ -1420,7 +1496,7 @@ function rmMemori(){const P=acak(pasanganUnik()).slice(0,innerWidth<600?5:6);RM.
     $('#rmMeja').appendChild(b);});}
 
 // 2. Tebak Gambar: gambar materi tampil, pilih judulnya
-function rmTebak(){const M=(D.materi||[]).map((m,i)=>Object.assign({i},m)).filter(m=>m.gambar),R=acak(M).slice(0,Math.min(5,M.length));let r=0,skor=0;
+function rmTebak(){const M=(D.materi||[]).map((m,i)=>Object.assign({i},m)).filter(m=>m.gambar||m.foto).map(m=>m.foto?Object.assign({},m,{gambar:m.foto}):m),R=acak(M).slice(0,Math.min(5,M.length));let r=0,skor=0;
   const ronde=()=>{if(r>=R.length){selesaiRumah(`Skor ${skor} dari ${R.length}`,skor===R.length?'Mata elang! Semua gambar kamu tebak dengan benar.':'Lihat lagi gambar di tab Materi, lalu coba lagi.',rmTebak,skor>=Math.ceil(R.length*.6)?'tebak':null);return;}
     const m=R[r],pil=acak([m,...acak(M.filter(x=>x!==m)).slice(0,3)]);RM.benar=m.i;
     ARH.innerHTML=`<p class="set-soal">Gambar ${r+1} dari ${R.length} · Skor ${skor}</p><p class="petunjuk-main"><b>Perhatikan gambarnya.</b> Gambar ini menjelaskan materi apa?</p><div class="rm-gambar"><img src="${esc(m.gambar)}" alt="Tebak gambar ini"></div><div class="opsi" id="rmOpsi"></div><div id="rmUmpan"></div>`;
@@ -1430,7 +1506,7 @@ function rmTebak(){const M=(D.materi||[]).map((m,i)=>Object.assign({i},m)).filte
         $('#rmLanjut').onclick=()=>{r++;ronde();};};});};ronde();}
 
 // 3. Puzzle Gambar: potongan gambar diacak, ketuk dua potongan untuk menukar
-function rmPuzzle(n){n=n||3;const M=(D.materi||[]).filter(m=>m.gambar);const m=M[(RM.pzI=(RM.pzI===undefined?Math.floor(Math.random()*M.length):(RM.pzI+1)%M.length))];
+function rmPuzzle(n){n=n||3;const M=(D.materi||[]).filter(m=>m.gambar||m.foto).map(m=>m.foto?Object.assign({},m,{gambar:m.foto}):m);const m=M[(RM.pzI=(RM.pzI===undefined?Math.floor(Math.random()*M.length):(RM.pzI+1)%M.length))];
   let ur=acak([...Array(n*n).keys()]);while(ur.every((v,i)=>v===i))ur=acak(ur);let pilih=null,langkah=0;RM.ur=ur;
   ARH.innerHTML=`<p class="petunjuk-main">Ketuk <b>dua potongan</b> untuk menukar tempatnya sampai gambarnya utuh. Lihat contoh kecil di samping kalau bingung.</p>
    <div class="pz-wadah"><div class="pz-papan" id="rmPapan" style="grid-template-columns:repeat(${n},1fr)"></div><div class="pz-samping"><img src="${esc(m.gambar)}" alt="Contoh gambar utuh"><span class="chip" id="rmLangkah">Langkah 0</span>
